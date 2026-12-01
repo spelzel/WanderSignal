@@ -1,0 +1,33 @@
+{
+  "search_metadata": { "id": "search_TEST0003", "status": "Success" },
+  "search_parameters": { "engine": "google_hotels", "q": "Testville", "check_in_date": "2030-03-01", "check_out_date": "2030-03-08", "adults": 2, "property_type": "hotel" },
+  "properties": [
+    {
+      "type": "hotel",
+      "property_token": "TESTPROP1",
+      "name": "Test Hotel One",
+      "gps_coordinates": { "latitude": 10.5, "longitude": -20.25 },
+      "city": "Testville",
+      "country": "US",
+      "price_per_night": { "price": "$100", "extracted_price": 100, "extracted_price_before_taxes": 90 },
+      "total_price": { "price": "$700", "extracted_price": 700, "price_before_taxes": "$630", "extracted_price_before_taxes": 630 },
+      "hotel_class": "3-star hotel",
+      "extracted_hotel_class": 3,
+      "rating": 4.2,
+      "reviews": 123
+    },
+    {
+      "type": "hotel",
+      "property_token": "TESTPROP2",
+      "name": "Test Inn Without Price",
+      "city": "Testville",
+      "country": "US",
+      "rating": 3.9,
+      "reviews": 45
+    },
+    {
+      "type": "hotel",
+      "name": "Property Without Token"
+    }
+  ]
+}

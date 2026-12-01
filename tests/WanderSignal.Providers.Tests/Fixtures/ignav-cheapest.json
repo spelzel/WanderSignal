@@ -1,0 +1,11 @@
+{
+  "origin": "AAA",
+  "destination": "ZZZ",
+  "dates": [
+    { "departure_date": "2030-03-01", "return_date": "2030-03-08", "price": { "amount": 150, "currency": "USD", "status": "unverified" }, "status": "priced" },
+    { "departure_date": "2030-03-02", "return_date": "2030-03-09", "price": { "amount": 175.5, "currency": "USD", "status": "unverified" }, "status": "priced" },
+    { "departure_date": "2030-03-03", "return_date": "2030-03-10", "price": null, "status": "no_price" },
+    { "departure_date": "2030-03-04", "return_date": "2030-03-11", "price": { "amount": 99, "currency": "EUR", "status": "unverified" }, "status": "priced" }
+  ],
+  "observed_at": "2030-01-01T12:30:00.123456Z"
+}

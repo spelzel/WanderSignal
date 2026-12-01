@@ -52,7 +52,7 @@ The modules are the same whichever language or UI framework is chosen.
 | Component | Responsibility |
 |---|---|
 | **Provider adapters** | One class per API. Map provider JSON to **normalized models** (`FareQuote`, `LodgingOffer`, `ClimateNormal`, …). They hold no business logic. |
-| **Provider pipeline (decorators)** | Applied to every outbound call: budget check → de-dup/cache lookup → rate limit → call → retry with backoff → log request with cost → store under the retention rule. |
+| **Provider pipeline** (`ProviderGateway`, built 2026-12-01, D-014) | Applied to every outbound call: kill switch / enabled → de-dup cache → circuit breaker → budget check → pacing → call → retry with backoff (transient errors only) → mask secrets → log request with cost → cache. Stored data follows the provider's retention rule (`ApiProvider.RetentionDays`, nightly purge). |
 | **Search planner** | Decides *what* to query and *when*. It uses adaptive frequency (hot routes daily, cold routes weekly), seasonality windows and budget left. This component keeps costs predictable. |
 | **Opportunity detector** | Deterministic: compares each quote with our stored history (percentile, z-score, % below median) and with absolute thresholds. Emits candidate `TravelOpportunity` rows. |
 | **Scoring** | Deterministic weighted score (price anomaly, weather fit, interest match, lodging quality, points value). AI adds a qualitative layer and a short explanation on top. |

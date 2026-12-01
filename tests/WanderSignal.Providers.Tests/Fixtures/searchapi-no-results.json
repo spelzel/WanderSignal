@@ -1,0 +1,5 @@
+{
+  "search_metadata": { "id": "search_TEST0004", "status": "Success" },
+  "search_parameters": { "engine": "google_hotels", "q": "Testville", "property_type": "hotel" },
+  "error": "Google Hotels didn't return any results."
+}

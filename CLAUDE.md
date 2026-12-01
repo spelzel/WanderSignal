@@ -46,10 +46,12 @@ Solution layout: see `docs/ARCHITECTURE.md` §0.
 Experienced in VB.NET, ASP.NET Web Forms, .NET Framework 4.8, SQL Server, REST, JavaScript/jQuery, Bootstrap 5, VS 2022, IIS, SQL Server Agent. Open to modern .NET if the benefits are meaningful. Explain trade-offs clearly; don't assume knowledge of newer .NET idioms without a brief explanation.
 
 ## Repository notes
-- **The C# solution is `WanderSignal.slnx`** (.NET 10 solution format): `src/` (Core, Providers, Data, Ai, Web, Worker), `tests/` (Core.Tests, Providers.Tests), `db/migrations/`. Build with `dotnet build WanderSignal.slnx` (or just `dotnet build` from the root). In Visual Studio, open `WanderSignal.slnx` (needs a version that supports .NET 10).
+- **The C# solution is `WanderSignal.slnx`** (.NET 10 solution format): `src/` (Core, Providers, Data, Ai, Web, Worker), `tests/` (Core.Tests, Providers.Tests, Data.Tests), `db/migrations/`.
+- **Every external call goes through `ProviderGateway`** (`src/WanderSignal.Providers/Pipeline/`); never call a provider with a raw HttpClient. Design: D-014. Shared non-secret settings: `src/appsettings.Shared.json` (linked into Web and Worker, with `src/SharedHostSetup.cs`); keep `config/appsettings.example.json` in sync.
+- **Tests make no live calls.** Provider fixtures in `tests/WanderSignal.Providers.Tests/Fixtures/` are synthetic (real shape, fake values); never commit real provider payloads. SQL Server tests run only when `WS_TEST_SQL` points at a `*_Test` database (it is dropped and rebuilt). Local dev database: `WanderSignal` on `localhost` (SQL Server 2022 Developer); the owner's other databases on that instance must not be touched. Build with `dotnet build WanderSignal.slnx` (or just `dotnet build` from the root). In Visual Studio, open `WanderSignal.slnx` (needs a version that supports .NET 10).
 - The empty VB.NET Web Forms template that originally sat in the root was removed on 2026-12-01 (it had no application code).
 - `poc/WanderSignal.Poc/` is the throwaway Phase 2 console app (kept for reference and re-runs; its `poc/data/` is git-ignored and holds raw provider responses).
-- **Git:** local repository, branch `main` (initialized 2026-12-01, no commits yet). **Use the owner's personal git identity, set locally in this repo, never the global `jrmdevelopment` / JRM identity**, and push only to the owner's personal remote. `.gitignore` excludes secrets, `bin/`, `obj/`, `.vs/`, `packages/`, `poc/data/` and `poc/results/` (provider data).
+- **Git:** local repository, branch `main` (initialized 2026-12-01; first commit pushed to `origin` = github.com/spelzel/WanderSignal on 2026-12-01). **Use the owner's personal git identity, set locally in this repo, never the global `jrmdevelopment` / JRM identity**, and push only to the owner's personal remote. `.gitignore` excludes secrets, `bin/`, `obj/`, `.vs/`, `packages/`, `poc/data/` and `poc/results/` (provider data).
 
 ## Documentation map
 | File | Purpose |

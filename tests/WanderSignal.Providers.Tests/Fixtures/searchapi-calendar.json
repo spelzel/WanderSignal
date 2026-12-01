@@ -1,0 +1,16 @@
+{
+  "search_metadata": { "id": "search_TEST0001", "status": "Success", "created_at": "2030-01-01T00:00:00Z", "total_time_taken": 1.0 },
+  "search_parameters": {
+    "engine": "google_flights_calendar", "departure_id": "AAA,BBB", "arrival_id": "ZZZ", "currency": "USD",
+    "outbound_date": "2030-03-01", "return_date": "2030-03-08", "flight_type": "round_trip", "adults": "2",
+    "outbound_date_start": "2030-03-01", "outbound_date_end": "2030-03-02",
+    "return_date_start": "2030-03-01", "return_date_end": "2030-03-09"
+  },
+  "calendar": [
+    { "departure": "2030-03-01", "return": "2030-03-01", "price": 111 },
+    { "departure": "2030-03-01", "return": "2030-03-08", "price": 222 },
+    { "departure": "2030-03-02", "return": "2030-03-09", "price": 333 },
+    { "departure": "2030-03-02", "return": "2030-03-08" },
+    { "departure": "2030-03-02", "return": "2030-03-07", "price": null }
+  ]
+}

@@ -3,8 +3,7 @@
 An AI-assisted personal travel concierge. It watches flights, lodging, weather and award availability from Dallas (DFW/DAL) and brings up exceptional trip opportunities that match your interests, without you having to pick a destination first.
 
 ## Status
-**Phase 1: research and feasibility. Documentation is complete and awaiting owner review.**
-No application code, database or paid integrations exist yet.
+**Phase 3: Foundation, in progress** (see `docs/ROADMAP.md`). The provider pipeline (budget caps, cache, retries, circuit breaker, cost log), the SQL Server schema, the provider adapters and the tests are built. All providers are **disabled** in configuration, and no scheduled searches exist yet. Paid sweeps wait for Phase 4 approval.
 
 **Headline finding:** a personal version is **feasible at about $45/month** (or about $5–30 on a leaner pay-per-use mix). The binding constraints are provider licensing and data quality, not cost. See `docs/API_RESEARCH.md` and `docs/API_COST_ANALYSIS.md`.
 
@@ -34,10 +33,14 @@ poc/                              ← Phase 2 proof-of-concept console app (refe
 ```
 
 ## Setup
-No setup yet. When implementation begins:
-1. Copy `config/appsettings.example.json` to a git-ignored local file, or use `dotnet user-secrets` / environment variables.
-2. **Never commit real API keys.** `.gitignore` already excludes common secret files.
-3. Background searches are **disabled by default** (`Search:BackgroundSearchEnabled=false`), and every provider has a monthly cap.
+Requirements: .NET 10 SDK and SQL Server (the default connection string uses `localhost` with Windows authentication).
+
+1. **API keys** are environment variables, never config files. Run `tools\Set-WanderSignalKeys.ps1` once. Config holds only the variable *names*.
+2. **Settings:** shared defaults are in `src/appsettings.Shared.json`. For personal overrides, put only the changed settings in `appsettings.Local.json` next to the app (git-ignored). `config/appsettings.example.json` documents every setting.
+3. **Database:** starting the Web app or the Worker creates the `WanderSignal` database and applies `db/migrations/*.sql` (`Database:MigrateOnStartup`).
+4. **Build and test:** `dotnet build WanderSignal.slnx`, then `dotnet test WanderSignal.slnx`. The SQL Server tests are skipped unless `WS_TEST_SQL` is set to a connection string for a database whose name ends in `_Test`. That database is dropped and rebuilt on each run.
+5. **Run:** `dotnet run --project src/WanderSignal.Web`, then open **API usage** for month-to-date calls and estimated cost per provider.
+6. Providers are **disabled by default** (`Providers:<Name>:Enabled`). There is a global kill switch (`Budget:KillSwitchAllProviders`), and every provider has caps. Background searches are off (`Search:BackgroundSearchEnabled=false`).
 
 ## Principles
 - AI interprets, ranks and explains. **It never invents prices or availability.**

@@ -104,6 +104,17 @@ Revisit Booking.com, Expedia and Skyscanner only if the project becomes commerci
 - **Expected cost:** ≈ $43–46/month (`API_COST_ANALYSIS.md` §10).
 - **Conditions before Phase 4 paid sweeps:** owner reads SearchApi's terms (B1); owner approves the SearchApi Developer plan ($40/month); LiteAPI prices are not shown as real prices until B6/C6 are answered.
 
+## D-014 · 2026-12-01 · Accepted (Claude, under D-004's delegation)
+**Phase 3 provider pipeline and storage design.**
+- *One gateway for every external call* (`ProviderGateway`), in this order: kill switch / enabled / key present → de-dup cache → circuit breaker → budget guard → pacing → send with retries → mask → log → cache. **Cache comes before the budget check** (a cache hit is free and makes no external call); ARCHITECTURE.md's list had budget first.
+- *Where settings live:* provider **facts** (cost estimate, retention rule and its status) are rows in `dbo.ApiProvider`, seeded by migration, so SQL can join on them (purge, usage view). **Operational limits** (enabled, caps, pacing, cache window, retries, timeouts) are in `appsettings.Shared.json` so the owner can change them without SQL.
+- *Keys:* config holds only the **name** of each environment variable (`WS_SEARCHAPI_KEY`, …), never the value. The key is added only to the outgoing request; cache keys and logs are built from the key-free request, and every URL, body and error is masked before storage.
+- *Billing rule:* any 2xx response is billable, including "no results" bodies (POC P3/P6). Retries happen only for 5xx/408/timeouts/network errors. A 429 is never retried. It pauses the provider for `RateLimitCooldownMinutes`, and because the pause is also read from `ApiRequestLog`, a 429 seen by the Worker pauses the Web app too.
+- *Months are UTC calendar months* for all caps and the usage page.
+- *SearchApi retention is provisional at 31 days* until the owner reads its terms (B1); the purge enforces it. SerpApi and Ignav have no limit for personal use (owner read their terms). Open-Meteo is marked Unverified, and only our computed monthly averages are stored.
+- *Test fixtures are synthetic* (real shape, fake values), because real provider payloads stay out of git.
+- *Migrations:* DbUp applies `db/migrations/*.sql` at Web/Worker startup when `Database:MigrateOnStartup` is true. SQL Server tests rebuild a `*_Test` database from the same scripts.
+
 ## D-009 · 2026-11-30 · Proposed
 **AI review analysis is limited to sources whose terms allow it.**
 - Tripadvisor's terms prohibit AI use.

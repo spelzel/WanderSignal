@@ -1,0 +1,24 @@
+{
+  "search_metadata": { "id": "TEST0005", "status": "Success" },
+  "search_parameters": { "engine": "google_travel_explore", "departure_id": "AAA,BBB" },
+  "destinations": [
+    {
+      "destination_id": "/m/test1", "name": "Testopolis", "country": "Testland",
+      "gps_coordinates": { "latitude": 1.0, "longitude": 2.0 },
+      "destination_airport": { "code": "TST" },
+      "start_date": "2030-03-01", "end_date": "2030-03-08",
+      "flight_price": 250, "flight_duration": 190, "number_of_stops": 0, "airline": "Test Air", "airline_code": "TA"
+    },
+    {
+      "destination_id": "/m/test2", "name": "Nopriceville", "country": "Testland",
+      "destination_airport": { "code": "NOP" },
+      "start_date": "2030-03-01", "end_date": "2030-03-08"
+    },
+    {
+      "destination_id": "/m/test3", "name": "Excludia", "country": "Elsewhere",
+      "destination_airport": { "code": "EXC" },
+      "start_date": "2030-03-02", "end_date": "2030-03-12",
+      "flight_price": 900, "number_of_stops": 1, "airline": "Sample Lines"
+    }
+  ]
+}

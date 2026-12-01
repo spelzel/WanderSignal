@@ -1,0 +1,85 @@
+@page
+@model UsageModel
+@{
+    ViewData["Title"] = "API usage";
+}
+
+<h1 class="h3 mb-3">API usage this month <small class="text-body-secondary fs-6">(UTC calendar month, estimated cost)</small></h1>
+
+@if (Model.Budget.KillSwitchAllProviders)
+{
+    <div class="alert alert-danger">Global kill switch is ON: no external provider calls are made.</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card"><div class="card-body">
+            <div class="text-body-secondary small">Estimated spend</div>
+            <div class="fs-4">@Model.TotalSpendUsd.ToString("$0.000")</div>
+            <div class="small">of @Model.Budget.MonthlyCapUsd.ToString("$0.00") global cap@(Model.Budget.HardStopAtCap ? " (hard stop)" : "")</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="table-responsive mb-4">
+<table class="table table-sm align-middle">
+    <thead>
+        <tr>
+            <th>Provider</th><th>Enabled</th><th class="text-end">Billable</th><th class="text-end">Cache hits</th>
+            <th class="text-end">Blocked</th><th class="text-end">Failed</th><th class="text-end">Est. cost</th>
+            <th class="text-end">Cap</th><th class="text-end">Request cap</th><th>Retention</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model.Spend)
+    {
+        var o = Model.OptionsFor(s.ProviderCode);
+        <tr>
+            <td title="@s.CostBasis">@s.DisplayName</td>
+            <td>@(o?.Enabled == true ? "Yes" : "No")</td>
+            <td class="text-end">@s.BillableRequests</td>
+            <td class="text-end">@s.CacheHits</td>
+            <td class="text-end">@s.BlockedCalls</td>
+            <td class="text-end">@s.FailedAttempts</td>
+            <td class="text-end">@s.EstimatedCostUsd.ToString("$0.000")</td>
+            <td class="text-end">@(o?.MonthlyCapUsd is decimal cap ? cap.ToString("$0.00") : "—")</td>
+            <td class="text-end">@(o?.MaxRequestsPerMonth?.ToString() ?? "—")</td>
+            <td title="@s.RetentionRule">
+                @(s.RetentionDays is int days ? $"{days} days" : "No limit known")
+                <span class="badge @(s.RetentionStatus == "Verified" ? "text-bg-success" : "text-bg-warning")">@s.RetentionStatus</span>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+
+<h2 class="h5">Last 25 logged calls</h2>
+<div class="table-responsive">
+<table class="table table-sm small">
+    <thead>
+        <tr><th>Id</th><th>When (UTC)</th><th>Provider</th><th>Operation</th><th>Outcome</th><th>HTTP</th><th>Try</th><th class="text-end">ms</th><th class="text-end">Cost</th><th>Message</th></tr>
+    </thead>
+    <tbody>
+    @if (Model.RecentCalls.Count == 0)
+    {
+        <tr><td colspan="10" class="text-body-secondary">No calls logged yet.</td></tr>
+    }
+    @foreach (var c in Model.RecentCalls)
+    {
+        <tr>
+            <td>@c.ApiRequestLogId</td>
+            <td>@c.StartedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+            <td>@c.ProviderCode</td>
+            <td>@c.Operation</td>
+            <td>@c.Outcome</td>
+            <td>@c.HttpStatus</td>
+            <td>@c.Attempt</td>
+            <td class="text-end">@c.DurationMs</td>
+            <td class="text-end">@c.EstimatedCostUsd.ToString("$0.000")</td>
+            <td class="text-break">@c.ErrorMessage</td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

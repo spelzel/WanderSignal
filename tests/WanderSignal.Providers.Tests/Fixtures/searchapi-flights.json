@@ -1,0 +1,56 @@
+{
+  "search_metadata": { "id": "search_TEST0002", "status": "Success", "created_at": "2030-01-01T00:00:00Z" },
+  "search_parameters": { "engine": "google_flights", "departure_id": "AAA,BBB", "arrival_id": "ZZZ", "outbound_date": "2030-03-01", "return_date": "2030-03-08", "adults": "2" },
+  "best_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": { "name": "Test Airport A", "id": "AAA", "date": "2030-03-01", "time": "09:00" },
+          "arrival_airport": { "name": "Test Airport Z", "id": "ZZZ", "date": "2030-03-01", "time": "11:00" },
+          "duration": 120, "airline": "Test Air", "flight_number": "TA 100", "travel_class": "Economy"
+        }
+      ],
+      "total_duration": 120,
+      "price": 150,
+      "type": "Round trip",
+      "baggage": { "carry_on_bag": "for fee", "carry_on_bags_included": 0, "checked_bag": "for fee", "checked_bags_included": 0 },
+      "departure_token": "TESTTOKEN1"
+    }
+  ],
+  "other_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": { "name": "Test Airport B", "id": "BBB", "date": "2030-03-01", "time": "18:00" },
+          "arrival_airport": { "name": "Test Airport M", "id": "MMM", "date": "2030-03-01", "time": "19:00" },
+          "duration": 60, "airline": "Sample Lines", "flight_number": "SL 1"
+        },
+        {
+          "departure_airport": { "name": "Test Airport M", "id": "MMM", "date": "2030-03-02", "time": "07:00" },
+          "arrival_airport": { "name": "Test Airport Z", "id": "ZZZ", "date": "2030-03-02", "time": "09:00" },
+          "duration": 120, "airline": "Sample Lines", "flight_number": "SL 2"
+        }
+      ],
+      "layovers": [ { "duration": 720, "name": "Test Airport M", "id": "MMM", "is_overnight": true } ],
+      "total_duration": 900,
+      "price": 400,
+      "type": "Round trip",
+      "baggage": { "carry_on_bag": "included", "carry_on_bags_included": 1, "checked_bag": "included", "checked_bags_included": 2 }
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": { "id": "AAA", "date": "2030-03-01", "time": "06:00" },
+          "arrival_airport": { "id": "ZZZ", "date": "2030-03-01", "time": "08:00" },
+          "airline": "No Price Air", "flight_number": "NP 9"
+        }
+      ],
+      "type": "Round trip"
+    }
+  ],
+  "price_insights": {
+    "lowest_price": 150,
+    "price_level": "low",
+    "typical_price_range": { "low_price": 200, "high_price": 300 }
+  }
+}

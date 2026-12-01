@@ -17,4 +17,10 @@
     <ProjectReference Include="..\WanderSignal.Data\WanderSignal.Data.csproj" />
     <ProjectReference Include="..\WanderSignal.Ai\WanderSignal.Ai.csproj" />
   </ItemGroup>
+  <!-- Shared startup code and settings for Web and Worker (one copy in src/). -->
+  <ItemGroup>
+    <Compile Include="..\SharedHostSetup.cs" Link="SharedHostSetup.cs" />
+    <None Include="..\appsettings.Shared.json" Link="appsettings.Shared.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

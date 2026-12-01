@@ -1,22 +1,25 @@
-var builder = WebApplication.CreateBuilder(args);
+using WanderSignal;
+using WanderSignal.Data;
+using WanderSignal.Providers;
 
-// Add services to the container.
+var builder = WebApplication.CreateBuilder(args);
+SharedHostSetup.AddSharedSettings(builder.Configuration);
+
 builder.Services.AddRazorPages();
+builder.Services.AddWanderSignalData(builder.Configuration);
+builder.Services.AddWanderSignalProviders(builder.Configuration);
 
 var app = builder.Build();
+SharedHostSetup.MigrateIfConfigured(app.Services, builder.Configuration);
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapStaticAssets();
