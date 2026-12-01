@@ -43,7 +43,7 @@
 **Exit criteria:** at least one flight source and one lodging source confirmed usable for Dallas routes, and real request counts within the budget model.
 
 ## Phase 3: Foundation (after stack approval)
-**Progress 2026-12-01** (D-014). No external calls were made; every provider is disabled in config.
+**Progress 2026-12-01** (D-014). Every provider is disabled in config; the only live calls so far are the free smoke test below.
 - ✅ Solution structure: Web, Worker, Core (domain), Providers, Data, Ai, Tests (Core, Providers, Data)
 - ✅ Secrets via environment variables (names in config, values never); shared settings in `src/appsettings.Shared.json`; `config/appsettings.example.json` in sync
 - ✅ `ApiProvider` (cost estimate + retention rule per provider), `ApiRequestLog`, `AiRequestLog`, `ResponseCache`, `vw_ProviderSpendThisMonth` (`db/migrations/0001`)
@@ -54,7 +54,7 @@
 - ✅ Tests: 29 unit tests (parsers on synthetic fixtures, gateway behavior, rules) + 6 SQL Server tests (`WS_TEST_SQL`)
 - ⬜ **Ai project:** `ILlmClient` (Anthropic) writing `AiRequestLog`, with the AI monthly cap
 - ⬜ Seed the curated `Destination` list (the POC's 20 destinations as a start)
-- ⬜ Live smoke test of each adapter with a few **free** calls (SearchApi trial, SerpApi free, Ignav free, Open-Meteo); needs owner OK
+- ✅ Live smoke test (owner OK, 2026-12-01): `tools/WanderSignal.SmokeTest` made 7 free calls through the gateway (4 SearchApi trial, 1 Ignav, 1 SerpApi, 1 Open-Meteo); every adapter parsed and saved real data, the repeated calendar call was a cache hit, and no key reached the database. SearchApi trial now ≈ 67 searches left
 - ⬜ Run the Worker as a Windows Service and the Web app under IIS (D-011)
 - ⏸ LiteAPI adapter: waits for B6/C6
 

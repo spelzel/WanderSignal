@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <!-- One-off live smoke test of each provider adapter (free calls only). Not part of the app.
+       Usage is in Program.cs (it needs the confirm argument). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WanderSignal.Core\WanderSignal.Core.csproj" />
+    <ProjectReference Include="..\..\src\WanderSignal.Providers\WanderSignal.Providers.csproj" />
+    <ProjectReference Include="..\..\src\WanderSignal.Data\WanderSignal.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\SharedHostSetup.cs" Link="SharedHostSetup.cs" />
+    <None Include="..\..\src\appsettings.Shared.json" Link="appsettings.Shared.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

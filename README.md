@@ -41,6 +41,7 @@ Requirements: .NET 10 SDK and SQL Server (the default connection string uses `lo
 4. **Build and test:** `dotnet build WanderSignal.slnx`, then `dotnet test WanderSignal.slnx`. The SQL Server tests are skipped unless `WS_TEST_SQL` is set to a connection string for a database whose name ends in `_Test`. That database is dropped and rebuilt on each run.
 5. **Run:** `dotnet run --project src/WanderSignal.Web`, then open **API usage** for month-to-date calls and estimated cost per provider.
 6. Providers are **disabled by default** (`Providers:<Name>:Enabled`). There is a global kill switch (`Budget:KillSwitchAllProviders`), and every provider has caps. Background searches are off (`Search:BackgroundSearchEnabled=false`).
+7. **Live smoke test (makes real calls, free allowances only; ask before running):** `dotnet run --project tools/WanderSignal.SmokeTest -- --confirm`. It makes one call per adapter through the normal pipeline, so each call is logged and capped.
 
 ## Principles
 - AI interprets, ranks and explains. **It never invents prices or availability.**
