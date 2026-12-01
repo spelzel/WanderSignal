@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\WanderSignal.Core\WanderSignal.Core.csproj" />
+    <ProjectReference Include="..\WanderSignal.Providers\WanderSignal.Providers.csproj" />
+    <ProjectReference Include="..\WanderSignal.Data\WanderSignal.Data.csproj" />
+    <ProjectReference Include="..\WanderSignal.Ai\WanderSignal.Ai.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

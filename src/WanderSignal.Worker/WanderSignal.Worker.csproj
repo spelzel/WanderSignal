@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-WanderSignal.Worker-36d4c37b-a9e0-4541-afc6-1a3a876004bb</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WanderSignal.Core\WanderSignal.Core.csproj" />
+    <ProjectReference Include="..\WanderSignal.Providers\WanderSignal.Providers.csproj" />
+    <ProjectReference Include="..\WanderSignal.Data\WanderSignal.Data.csproj" />
+    <ProjectReference Include="..\WanderSignal.Ai\WanderSignal.Ai.csproj" />
+  </ItemGroup>
+</Project>

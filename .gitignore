@@ -1,0 +1,29 @@
+# Secrets / local config
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.env
+.env*
+!config/appsettings.example.json
+Web.Secrets.config
+connectionStrings.config
+
+# Visual Studio / build output
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.cache
+TestResults/
+
+# Logs / data dumps
+logs/
+*.log
+data/raw/
+# POC raw provider responses and request logs (provider data; respect retention limits)
+poc/data/
+# POC summaries also contain provider data (prices, property names); keep them out of any remote repo
+poc/results/
