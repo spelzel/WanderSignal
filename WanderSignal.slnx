@@ -11,6 +11,7 @@
     <Project Path="tools/WanderSignal.SmokeTest/WanderSignal.SmokeTest.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/WanderSignal.Ai.Tests/WanderSignal.Ai.Tests.csproj" />
     <Project Path="tests/WanderSignal.Core.Tests/WanderSignal.Core.Tests.csproj" />
     <Project Path="tests/WanderSignal.Data.Tests/WanderSignal.Data.Tests.csproj" />
     <Project Path="tests/WanderSignal.Providers.Tests/WanderSignal.Providers.Tests.csproj" />

@@ -1,4 +1,5 @@
 using WanderSignal;
+using WanderSignal.Ai;
 using WanderSignal.Data;
 using WanderSignal.Providers;
 
@@ -8,6 +9,7 @@ SharedHostSetup.AddSharedSettings(builder.Configuration);
 builder.Services.AddRazorPages();
 builder.Services.AddWanderSignalData(builder.Configuration);
 builder.Services.AddWanderSignalProviders(builder.Configuration);
+builder.Services.AddWanderSignalAi(builder.Configuration);
 
 var app = builder.Build();
 SharedHostSetup.MigrateIfConfigured(app.Services, builder.Configuration);

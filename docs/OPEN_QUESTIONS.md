@@ -52,6 +52,6 @@
 | Mistake fares disappear within hours; daily sweeps may miss them | Low | Accept, or add a free fare-alert feed later |
 | SearchApi data retention unknown until B1 is read | Medium | `ApiProvider.RetentionDays = 31` (Provisional) and the nightly purge enforces it; after B1, add a migration that updates the row (D-014) |
 | A Windows Service running under another account won't see the owner's *user* environment variables (API keys) | Medium (Phase 4) | When the Worker becomes a service: run it as the owner's account, or move the keys to machine-level variables / per-account user-secrets |
-| Budget caps are checked per call, not reserved; Web and Worker calling at the same instant could overshoot a cap by one request | Low | Accept (one request ≈ $0.004); revisit only if many processes call providers |
+| Budget caps are checked per call, not reserved; Web and Worker calling at the same instant could overshoot a cap by one request | Low | Accept (one request ≈ $0.004; an AI call is capped by its worst-case output, ≈ $0.04 on Sonnet at 4,000 tokens); revisit only if many processes call providers |
 | Provider price changes | Medium | Budget guard plus a monthly cost review |
 | No lodging API offers multi-date search | Low | Search lodging only for verified flight windows |

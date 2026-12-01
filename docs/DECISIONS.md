@@ -115,6 +115,16 @@ Revisit Booking.com, Expedia and Skyscanner only if the project becomes commerci
 - *Test fixtures are synthetic* (real shape, fake values), because real provider payloads stay out of git.
 - *Migrations:* DbUp applies `db/migrations/*.sql` at Web/Worker startup when `Database:MigrateOnStartup` is true. SQL Server tests rebuild a `*_Test` database from the same scripts.
 
+## D-015 · 2026-12-01 · Accepted (Claude, under D-004's delegation)
+**AI client (`ILlmClient`, Anthropic).**
+- *Official Anthropic C# SDK* (NuGet `Anthropic` 13.16.0), wrapped behind `IAnthropicSender` so budget and logging logic is unit-tested without live calls. All app code uses `ILlmClient` only.
+- *Two tiers:* Default = Claude Haiku 5.5 at effort `low`; Reasoning = Claude Sonnet 5.5 at effort `medium` (models per D-013; effort is configurable). Thinking is left at the model default (adaptive); effort controls how much it thinks.
+- *Off by default* (`Ai:Enabled = false`), and the global kill switch also stops AI.
+- *Cost:* prices per model are in config (`Ai:Models`), verified 2026-12-01 against the official pricing page, including Haiku 5.5's 5× price for prompts over 100K tokens. A model with no configured price is **blocked**, because its cost couldn't be measured. Cost is computed from the token counts the API reports and written to `dbo.AiRequestLog` with every call, blocked and failed ones included. Prompt and answer text are **not** stored.
+- *Caps:* `Ai:MonthlyCapUsd` and the global `Budget:MonthlyCapUsd` both count this call's worst-case output cost before sending. **The global cap now counts AI + provider spend** in both the AI client and `ProviderGateway`.
+- *Retries:* the SDK's own (`Ai:MaxRetries`, default 2) for 429/5xx/connection errors, honoring `retry-after`. This differs from the provider gateway's never-retry-429 rule, because Anthropic's SDK and docs recommend it. One log row per logical call.
+- *Refusals* (`stop_reason = refusal`) return no text and are logged as `Refused`. Server-side refusal fallbacks (a beta feature) are **not** enabled. The prompts here are travel planning, so this is unlikely to matter; revisit if refusals appear in the log.
+
 ## D-009 · 2026-11-30 · Proposed
 **AI review analysis is limited to sources whose terms allow it.**
 - Tripadvisor's terms prohibit AI use.

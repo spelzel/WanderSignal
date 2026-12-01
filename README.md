@@ -3,7 +3,7 @@
 An AI-assisted personal travel concierge. It watches flights, lodging, weather and award availability from Dallas (DFW/DAL) and brings up exceptional trip opportunities that match your interests, without you having to pick a destination first.
 
 ## Status
-**Phase 3: Foundation, in progress** (see `docs/ROADMAP.md`). The provider pipeline (budget caps, cache, retries, circuit breaker, cost log), the SQL Server schema, the provider adapters and the tests are built. All providers are **disabled** in configuration, and no scheduled searches exist yet. Paid sweeps wait for Phase 4 approval.
+**Phase 3: Foundation, in progress** (see `docs/ROADMAP.md`). The provider pipeline (budget caps, cache, retries, circuit breaker, cost log), the SQL Server schema, the provider adapters, the AI client (Anthropic) and the tests are built, and each adapter has passed a live test on free allowances. All providers and AI are **disabled** in configuration, and no scheduled searches exist yet. Paid sweeps wait for Phase 4 approval.
 
 **Headline finding:** a personal version is **feasible at about $45/month** (or about $5–30 on a leaner pay-per-use mix). The binding constraints are provider licensing and data quality, not cost. See `docs/API_RESEARCH.md` and `docs/API_COST_ANALYSIS.md`.
 

@@ -22,6 +22,7 @@ public static class DataServiceCollectionExtensions
         services.AddSingleton<IApiProviderStore>(sp => sp.GetRequiredService<ApiProviderRepository>());
         services.AddSingleton<IApiRequestLogStore, ApiRequestLogRepository>();
         services.AddSingleton<IResponseCacheStore, ResponseCacheRepository>();
+        services.AddSingleton<IAiRequestLogStore, AiRequestLogRepository>();
         services.AddSingleton<ObservationRepository>();
         services.AddSingleton<RetentionPurge>();
         services.AddSingleton<UsageReportRepository>();

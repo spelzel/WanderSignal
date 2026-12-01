@@ -76,7 +76,10 @@ public sealed class ApiRequestLogRepository(SqlConnectionFactory db) : IApiReque
             SELECT
                 ProviderSpendThisMonthUsd     = ISNULL((SELECT SUM(EstimatedCostUsd) FROM dbo.ApiRequestLog
                                                         WHERE ProviderCode = @providerCode AND StartedAtUtc >= @monthStart), 0),
+                -- Global cap = every external API provider + AI calls.
                 AllProvidersSpendThisMonthUsd = ISNULL((SELECT SUM(EstimatedCostUsd) FROM dbo.ApiRequestLog
+                                                        WHERE StartedAtUtc >= @monthStart), 0)
+                                              + ISNULL((SELECT SUM(EstimatedCostUsd) FROM dbo.AiRequestLog
                                                         WHERE StartedAtUtc >= @monthStart), 0),
                 BillableRequestsToday         = (SELECT COUNT(*) FROM dbo.ApiRequestLog
                                                  WHERE ProviderCode = @providerCode AND IsBillable = 1 AND StartedAtUtc >= @dayStart),

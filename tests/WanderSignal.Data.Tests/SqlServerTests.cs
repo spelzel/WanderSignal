@@ -149,6 +149,43 @@ public class SqlServerTests(TestDatabase database) : IClassFixture<TestDatabase>
     }
 
     [SqlFact]
+    public async Task Ai_log_counts_toward_ai_and_global_spend()
+    {
+        // Uses year 2031 so rows from other tests (2030) don't affect the monthly sums.
+        var when = new DateTime(2031, 6, 10, 8, 0, 0, DateTimeKind.Utc);
+        var ai = new AiRequestLogRepository(_db);
+        var api = new ApiRequestLogRepository(_db);
+
+        long id = await ai.InsertAsync(new AiRequestLogEntry("claude-haiku-5-5", "interpret_request", "v1",
+            AiCallOutcome.Success, 1000, 200, 0, 0, 0.00020m, 850, null, when));
+        await ai.InsertAsync(new AiRequestLogEntry("claude-haiku-5-5", "interpret_request", "v1",
+            AiCallOutcome.BlockedBudget, null, null, null, null, 0m, null, "cap", when));
+        await api.InsertAsync(new ApiRequestLogEntry("searchapi", "flight_search", new string('a', 64), "GET test", 1,
+            ApiCallOutcome.Success, 200, 100, 10, 0.004m, true, null, when));
+
+        Assert.True(id > 0);
+        var usage = await ai.GetUsageAsync(when);
+        Assert.Equal(0.00020m, usage.AiSpendThisMonthUsd);
+        Assert.Equal(0.00420m, usage.TotalSpendThisMonthUsd);
+
+        // The provider gateway's global cap now includes AI spend too.
+        var providerUsage = await api.GetUsageAsync("searchapi", when);
+        Assert.Equal(0.00420m, providerUsage.AllProvidersSpendThisMonthUsd);
+    }
+
+    [SqlFact]
+    public async Task Destination_seed_has_the_poc_list()
+    {
+        await using var cn = await _db.OpenAsync();
+        Assert.Equal(20, await cn.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM dbo.Destination WHERE DestinationCode <> 'TSTCLM'"));
+        // Every destination except the drive-only one has a flight airport.
+        var noAirport = (await cn.QueryAsync<string>(
+            "SELECT DestinationCode FROM dbo.Destination WHERE AirportCode IS NULL")).ToList();
+        Assert.Equal(["BIGBEND"], noAirport);
+    }
+
+    [SqlFact]
     public async Task Climate_replaces_the_destination_set()
     {
         await using (var cn = await _db.OpenAsync())

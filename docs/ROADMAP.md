@@ -51,9 +51,9 @@
 - ✅ Database schema from real POC payloads: `Destination`, `FareObservation`, `FlightOfferObservation`, `FlightPriceInsight`, `LodgingObservation`, `ClimateMonthly` (`db/migrations/0002`)
 - ✅ Adapters: SearchApi (calendar, live flights, Google Hotels), Ignav (cheapest dates), SerpApi (Explore), Open-Meteo (archive)
 - ✅ Worker: migrations at startup + nightly retention purge (no searches). Web: **API usage** page
-- ✅ Tests: 29 unit tests (parsers on synthetic fixtures, gateway behavior, rules) + 6 SQL Server tests (`WS_TEST_SQL`)
-- ⬜ **Ai project:** `ILlmClient` (Anthropic) writing `AiRequestLog`, with the AI monthly cap
-- ⬜ Seed the curated `Destination` list (the POC's 20 destinations as a start)
+- ✅ Tests: 42 unit tests (parsers on synthetic fixtures, gateway behavior, rules, AI client) + 8 SQL Server tests (`WS_TEST_SQL`)
+- ✅ **Ai project:** `ILlmClient` (official Anthropic SDK; Haiku 5.5 default, Sonnet 5.5 reasoning) writing `AiRequestLog` with verified prices, AI and global caps, disabled by default (D-015). 13 unit tests with a fake sender; **no live AI call made yet**
+- ✅ Curated `Destination` list seeded with the POC's 20 destinations (`db/migrations/0003`); add or change destinations with new scripts
 - ✅ Live smoke test (owner OK, 2026-12-01): `tools/WanderSignal.SmokeTest` made 7 free calls through the gateway (4 SearchApi trial, 1 Ignav, 1 SerpApi, 1 Open-Meteo); every adapter parsed and saved real data, the repeated calendar call was a cache hit, and no key reached the database. SearchApi trial now ≈ 67 searches left
 - ⬜ Run the Worker as a Windows Service and the Web app under IIS (D-011)
 - ⏸ LiteAPI adapter: waits for B6/C6

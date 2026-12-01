@@ -11,5 +11,6 @@ Versioned, hand-written SQL Server scripts, applied in name order by DbUp (D-004
 |---|---|
 | `0001_ProviderPipeline.sql` | `ApiProvider` (cost estimate, retention rule; seeded), `ApiRequestLog`, `AiRequestLog`, `ResponseCache`, `vw_ProviderSpendThisMonth` |
 | `0002_TravelObservations.sql` | `Destination`, `FareObservation`, `FlightOfferObservation`, `FlightPriceInsight`, `LodgingObservation`, `ClimateMonthly` |
+| `0003_SeedDestinations.sql` | The 20 POC destinations as the starting curated list (coordinates, flight airport, lodging search text) |
 
 **Changing a provider fact** (for example SearchApi's retention after the owner reads its terms, B1): add a new script with an `UPDATE dbo.ApiProvider ...`. Don't edit `0001`.

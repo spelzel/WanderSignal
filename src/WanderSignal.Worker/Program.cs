@@ -1,4 +1,5 @@
 using WanderSignal;
+using WanderSignal.Ai;
 using WanderSignal.Data;
 using WanderSignal.Providers;
 using WanderSignal.Worker;
@@ -10,6 +11,7 @@ SharedHostSetup.AddSharedSettings(builder.Configuration);
 
 builder.Services.AddWanderSignalData(builder.Configuration);
 builder.Services.AddWanderSignalProviders(builder.Configuration);
+builder.Services.AddWanderSignalAi(builder.Configuration);
 builder.Services.AddHostedService<MaintenanceWorker>();
 
 var host = builder.Build();

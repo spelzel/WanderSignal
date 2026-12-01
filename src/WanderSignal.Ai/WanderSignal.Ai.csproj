@@ -2,6 +2,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WanderSignal.Core\WanderSignal.Core.csproj" />
+    <ProjectReference Include="..\WanderSignal.Providers\WanderSignal.Providers.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.16.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.15" />
   </ItemGroup>
 
   <PropertyGroup>
